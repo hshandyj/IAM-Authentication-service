@@ -1,4 +1,4 @@
-module iam-authentication-service
+module IAMAuthenticationService
 
 go 1.23
 

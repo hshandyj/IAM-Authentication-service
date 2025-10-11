@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package auth;
 
-option go_package = "iam-authentication-service/proto/auth";
+option go_package = "IAMAuthenticationService/proto/auth";
 
 // 认证服务定义
 service AuthService {

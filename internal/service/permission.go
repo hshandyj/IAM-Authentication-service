@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	"iam-authentication-service/internal/models"
-	"iam-authentication-service/internal/repository"
+	"IAMAuthenticationService/internal/models"
+	"IAMAuthenticationService/internal/repository"
 )
 
 // PermissionService 权限服务（基于PostgreSQL + Redis）

@@ -6,8 +6,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 
-	"iam-authentication-service/internal/models"
-	"iam-authentication-service/internal/service"
+	"IAMAuthenticationService/internal/models"
+	"IAMAuthenticationService/internal/service"
 )
 
 // AuthHandler 认证处理器

@@ -18,8 +18,8 @@ jobs:
       - name: Docker build
         run: |
           docker login -u ${{vars.DOCKER_USERNAME}} -p ${{ secrets.DOCKER_PASSWORD }}
-          docker build -t heshihao0720/hpcp-p-iam-authentication-service:${{ steps.version.outputs.VERSION }} .
-          docker push heshihao0720/hpcp-p-iam-authentication-service:${{ steps.version.outputs.VERSION }}
+          docker build -t heshihao0720/hpcp-p-iam_authentication_service:${{ steps.version.outputs.VERSION }} .
+          docker push heshihao0720/hpcp-p-iam_authentication_service:${{ steps.version.outputs.VERSION }}
       - name: Transfer deployment files
         run: |
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > deploy_key.pem

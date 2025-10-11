@@ -5,8 +5,8 @@ import (
 
 	"github.com/sirupsen/logrus"
 
-	"iam-authentication-service/internal/service"
-	pb "iam-authentication-service/proto/auth"
+	"IAMAuthenticationService/internal/service"
+	pb "IAMAuthenticationService/proto/auth"
 )
 
 // AuthServer gRPC认证服务器

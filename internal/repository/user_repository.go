@@ -8,8 +8,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"iam-authentication-service/internal/cache"
-	"iam-authentication-service/internal/models"
+	"IAMAuthenticationService/internal/cache"
+	"IAMAuthenticationService/internal/models"
 )
 
 // UserRepository 用户仓储接口

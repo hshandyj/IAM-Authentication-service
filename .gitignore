@@ -36,9 +36,6 @@ build/
 dist/
 *.log
 
-# Protobuf generated files
-*.pb.go
-
 # Temporary files
 tmp/
 temp/

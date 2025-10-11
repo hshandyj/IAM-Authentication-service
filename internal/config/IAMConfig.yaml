@@ -1,0 +1,27 @@
+ServerConfig:
+  HTTPPort: "8090"
+  GRPCPort: "50051"
+
+GRPCConfig:
+  Host: "0.0.0.0"
+  Port: "50051"
+
+JWTConfig:
+  SecretKey: ""
+  AccessTokenDuration: 60  # 分钟
+  RefreshTokenDuration: 168  # 小时（7天）
+
+DatabaseConfig:
+  Host: ""
+  Port: "6543"
+  User: "postgres.kenithplqcwzwqimvccc"
+  Password: ""  # 请通过环境变量 DB_PASSWORD 设置
+  DBName: "postgres"
+  SSLMode: "require"  # Supabase 要求 SSL 连接
+
+RedisConfig:
+  Url: ""
+  Token: ""
+  DB: 0
+  Enabled: true  # 是否启用Redis缓存
+

@@ -1,0 +1,93 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iam-auth-service
+  namespace: hpcp
+  labels:
+    app: iam-auth-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: iam-auth-service
+  template:
+    metadata:
+      labels:
+        app: iam-auth-service
+    spec:
+      containers:
+      - name: iam-auth
+        image: iam-auth-service:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8090
+          protocol: TCP
+        - name: grpc
+          containerPort: 50051
+          protocol: TCP
+        env:
+        - name: GO_ENV
+          value: "production"
+        - name: GIN_MODE
+          value: "release"
+        - name: JWT_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: iam-auth-secret
+              key: jwt-secret-key
+        volumeMounts:
+        - name: config
+          mountPath: /app/internal/config
+          readOnly: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+      volumes:
+      - name: config
+        configMap:
+          name: iam-auth-config
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: iam-auth-service
+  namespace: hpcp
+  labels:
+    app: iam-auth-service
+spec:
+  type: ClusterIP
+  ports:
+  - name: http
+    port: 8090
+    targetPort: http
+    protocol: TCP
+  - name: grpc
+    port: 50051
+    targetPort: grpc
+    protocol: TCP
+  selector:
+    app: iam-auth-service
+

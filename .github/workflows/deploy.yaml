@@ -1,0 +1,48 @@
+name: Deploy Test
+on:
+  push:
+    tags:
+      - 'v*'
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Set version
+        id: version
+        run: |
+          VERSION=${GITHUB_REF#refs/tags/}
+          echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
+          echo "Using version: $VERSION"
+      - name: Docker build
+        run: |
+          docker login -u ${{vars.DOCKER_USERNAME}} -p ${{ secrets.DOCKER_PASSWORD }}
+          docker build -t heshihao0720/hpcp-p-iam-authentication-service:${{ steps.version.outputs.VERSION }} .
+          docker push heshihao0720/hpcp-p-iam-authentication-service:${{ steps.version.outputs.VERSION }}
+      - name: Transfer deployment files
+        run: |
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > deploy_key.pem
+          chmod 600 deploy_key.pem
+          ssh -i deploy_key.pem -o StrictHostKeyChecking=no ${{ vars.SERVER_USER }}@${{ vars.SERVER_ADDRESS }} "mkdir -p ~/deploy/${{ github.event.repository.name }}"
+          scp -i deploy_key.pem -o StrictHostKeyChecking=no -r deploy/* ${{ vars.SERVER_USER }}@${{ vars.SERVER_ADDRESS }}:~/deploy/${{ github.event.repository.name }}/
+      - name: Clean up ssh key
+        run: rm deploy_key.pem
+      - name: run deployment with ssh
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ vars.SERVER_ADDRESS }}
+          username: ${{ vars.SERVER_USER  }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          envs: VERSION,JWT_SECRET_KEY,PGSQL_PASSWORD,REDIS_TOKEN,PGSQL_HOST,REDIS_URL
+          script: |
+            export VERSION=${{ steps.version.outputs.VERSION }}
+            export JWT_SECRET_KEY=${{ secrets.JWT_SECRET_KEY }}
+            export PGSQL_PASSWORD=${{ secrets.PGSQL_PASSWORD }}
+            export REDIS_TOKEN=${{ secrets.REDIS_TOKEN }}
+            export PGSQL_HOST=${{ vars.PGSQL_HOST }}
+            export REDIS_URL=${{ vars.REDIS_URL }}
+            mkdir -p ~/deploy/${{ github.event.repository.name }}
+            cd ~/deploy/${{ github.event.repository.name }}
+            chmod +x auto_deploy.sh
+            ./auto_deploy.sh

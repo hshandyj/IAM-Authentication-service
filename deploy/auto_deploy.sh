@@ -8,7 +8,7 @@ echo "使用版本号: $VERSION"
 echo "部署Kubernetes..."
 
 # 使用sed替换YAML文件中的版本号
-sed -i "s|iam-auth-service:.*|iam-auth-service:$VERSION|g" iam_auth_k8s.yaml
+sed -i "s|heshihao0720/hpcp-p-iam-authentication-service:.*|heshihao0720/hpcp-p-iam-authentication-service:$VERSION|g" iam_auth_k8s.yaml
 
 # 替换Kubernetes YAML中的环境变量占位符
 sed -i "s|\${JWT_SECRET_KEY}|$JWT_SECRET_KEY|g" iam_auth_k8s.yaml

@@ -12,7 +12,7 @@ RUN go mod download
 
 # 复制源码并构建
 COPY . .
-RUN mkdir -p bin && CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o bin/IAM-Authentication-service main.go
+RUN CGO_ENABLED=0 GOOS=linux go build -o bin/IAM-Authentication-service main.go
 
 # 运行阶段
 FROM alpine:latest

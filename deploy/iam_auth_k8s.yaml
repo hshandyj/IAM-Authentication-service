@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
       - name: iam-auth
-        image: iam-auth-service:latest
-        imagePullPolicy: IfNotPresent
+        image: heshihao0720/hpcp-p-iam-authentication-service:latest
+        imagePullPolicy: Always
         env:
         - name: JWT_SECRET_KEY
           value: "${JWT_SECRET_KEY}"
@@ -41,10 +41,6 @@ spec:
         - name: grpc
           containerPort: 50051
           protocol: TCP
-        volumeMounts:
-        - name: config
-          mountPath: /app/internal/config
-          readOnly: true
         resources:
           requests:
             cpu: 100m
@@ -68,10 +64,6 @@ spec:
           periodSeconds: 10
           timeoutSeconds: 5
           failureThreshold: 3
-      volumes:
-      - name: config
-        configMap:
-          name: iam-auth-config
 
 ---
 apiVersion: v1

@@ -23,11 +23,11 @@ RUN apk --no-cache add ca-certificates tzdata
 # 设置时区
 ENV TZ=Asia/Shanghai
 
-WORKDIR /app
+WORKDIR /root
 
 # 从构建阶段复制二进制文件和配置
 COPY --from=builder /app/bin/IAM-Authentication-service .
-COPY --from=builder /app/internal/config/*.yaml ./internal/config/
+COPY --from=builder /app/internal/config/IAMConfig.yaml ./internal/config/
 
 # 暴露端口
 EXPOSE 8090 50051

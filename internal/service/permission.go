@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	"HPCP-P/IAM-Authentication-service/internal/models"
-	"HPCP-P/IAM-Authentication-service/internal/repository"
+	"iam-authentication-service/internal/models"
+	"iam-authentication-service/internal/repository"
 )
 
 // PermissionService 权限服务（基于PostgreSQL + Redis）

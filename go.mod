@@ -1,4 +1,4 @@
-module HPCP-P/IAM-Authentication-service
+module iam-authentication-service
 
 go 1.23
 

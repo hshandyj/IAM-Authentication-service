@@ -7,8 +7,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"HPCP-P/IAM-Authentication-service/internal/cache"
-	"HPCP-P/IAM-Authentication-service/internal/models"
+	"iam-authentication-service/internal/cache"
+	"iam-authentication-service/internal/models"
 )
 
 // PermissionRepository 权限仓储接口

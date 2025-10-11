@@ -6,8 +6,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 
-	"HPCP-P/IAM-Authentication-service/internal/models"
-	"HPCP-P/IAM-Authentication-service/internal/service"
+	"iam-authentication-service/internal/models"
+	"iam-authentication-service/internal/service"
 )
 
 // AuthHandler 认证处理器

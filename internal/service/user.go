@@ -8,8 +8,8 @@ import (
 	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"
 
-	"HPCP-P/IAM-Authentication-service/internal/models"
-	"HPCP-P/IAM-Authentication-service/internal/repository"
+	"iam-authentication-service/internal/models"
+	"iam-authentication-service/internal/repository"
 )
 
 var (
